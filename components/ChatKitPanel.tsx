@@ -285,34 +285,45 @@ export function ChatKitPanel({
       name: string;
       params: Record<string, unknown>;
     }) => {
-      if (invocation.name === "switch_theme") {
-        const requested = invocation.params.theme;
-        if (requested === "light" || requested === "dark") {
-          if (isDev) {
-            console.debug("[ChatKitPanel] switch_theme", requested);
-          }
-          onThemeRequest(requested);
-          return { success: true };
-        }
-        return { success: false };
-      }
+      // if (invocation.name === "switch_theme") {
+      //   const requested = invocation.params.theme;
+      //   if (requested === "light" || requested === "dark") {
+      //     if (isDev) {
+      //       console.debug("[ChatKitPanel] switch_theme", requested);
+      //     }
+      //     onThemeRequest(requested);
+      //     return { success: true };
+      //   }
+      //   return { success: false };
+      // }
+      //
+      // if (invocation.name === "record_fact") {
+      //   const id = String(invocation.params.fact_id ?? "");
+      //   const text = String(invocation.params.fact_text ?? "");
+      //   if (!id || processedFacts.current.has(id)) {
+      //     return { success: true };
+      //   }
+      //   processedFacts.current.add(id);
+      //   void onWidgetAction({
+      //     type: "save",
+      //     factId: id,
+      //     factText: text.replace(/\s+/g, " ").trim(),
+      //   });
+      //   return { success: true };
+      // }
 
-      if (invocation.name === "record_fact") {
-        const id = String(invocation.params.fact_id ?? "");
-        const text = String(invocation.params.fact_text ?? "");
-        if (!id || processedFacts.current.has(id)) {
-          return { success: true };
-        }
-        processedFacts.current.add(id);
-        void onWidgetAction({
-          type: "save",
-          factId: id,
-          factText: text.replace(/\s+/g, " ").trim(),
-        });
-        return { success: true };
+      if (invocation.name === "get_host_app_config") {
+        console.log("[ChatKitPanel] get_host_app_config", invocation.params);
+        return {
+          origin: "https://demo-supplier.enerex.com",
+          accessToken: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ik1UZzJRVGc0UWpGRlJEQkdSVGsyTkRVd09VRTVNamd6T0RZNU0wUXdOVVkyUVRFMk5ETXpSQSJ9.eyJlbWFpbCI6ImpvaGFuQHB1dHNib3guY29tIiwiaXNzIjoiaHR0cHM6Ly9lbmVyZ3lmcmFtZXdvcmtzLmF1dGgwLmNvbS8iLCJzdWIiOiJhdXRoMHw2NzMyNDM1NDg1NjQ5MmRhMTU3MTZjOTgiLCJhdWQiOlsiaHR0cHM6Ly9jb3JlbWFya2V0cGxhY2UuY29tIiwiaHR0cHM6Ly9lbmVyZ3lmcmFtZXdvcmtzLmF1dGgwLmNvbS91c2VyaW5mbyJdLCJpYXQiOjE3NjEyNDQxMTYsImV4cCI6MTc2MTMzMDUxNiwic2NvcGUiOiJvcGVuaWQgcHJvZmlsZSBlbWFpbCBhY2Nlc3M6Q00iLCJndHkiOiJwYXNzd29yZCIsImF6cCI6IlBSYU9sSEZVUm1zWnNPNVNpVkJZZ2Z6MW1qWTA1Y1RhIn0.LTdIjfqEw9RAZ6BrIM7_Nc0Zw_aUDUF9LmGoTgegwAY0_HzlR5G0YiUNX0LWfDpLywkXCBhnkTC-lwvDPS1XZp3xtNNmJ-zokdN2x6CSv14EutHY66XzKWV0OoIN9c5YZJ6uLSc7UhahI1i8mK9L_ZQkvhbWxfniDmRtbFavyMfzPtt2XMd7nREeBJRzXF0MHo7kkEfCZlsYt1Pjv-YIHpSahs0zEYXYwymZ0l_emes4jk9y5LP_ZCRsSDdWYbiIoMMBdQSJJwYOhdKJvbhdedUgZ4dl1m1WWVBLcoNeOS_F9uaDuz9z3qEHOPYmgRy7ZSs2N6MvTQdAoSqNdUdRRQ",
+          idToken: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ik1UZzJRVGc0UWpGRlJEQkdSVGsyTkRVd09VRTVNamd6T0RZNU0wUXdOVVkyUVRFMk5ETXpSQSJ9.eyJodHRwOi8vY29yZW1hcmtldHBsYWNlLmNvbS9hcHBfbWV0YWRhdGEiOnsiYWxsb3dlZEFjY2VzcyI6WyJhY2Nlc3M6Q00iXSwiY29tcGFueU5hbWUiOiJFbmVyZXggRGVtbyIsImVuZXJleENvbXBhbnlJZCI6IjYzZWNkNWQ0LTc0NGUtNGU3Mi04NTk0LTg0Njk3MDMwMTFhOSIsInJvbGVzIjpbIkNvbXBhbnkgQWRtaW4iXSwidXNlclR5cGUiOiJicm9rZXIifSwiaHR0cHM6Ly9lbmVyZXguY29tL2FwcF9tZXRhZGF0YSI6eyJhbGxvd2VkQWNjZXNzIjpbImFjY2VzczpDTSJdLCJjb21wYW55TmFtZSI6IkVuZXJleCBEZW1vIiwiZW5lcmV4Q29tcGFueUlkIjoiNjNlY2Q1ZDQtNzQ0ZS00ZTcyLTg1OTQtODQ2OTcwMzAxMWE5Iiwicm9sZXMiOlsiQ29tcGFueSBBZG1pbiJdLCJ1c2VyVHlwZSI6ImJyb2tlciJ9LCJnaXZlbl9uYW1lIjoiSm9oYW4iLCJmYW1pbHlfbmFtZSI6IlNtaXRoIiwibmlja25hbWUiOiJqb2hhbiIsIm5hbWUiOiJKb2hhbiBTbWl0aCIsInBpY3R1cmUiOiJodHRwczovL3MuZ3JhdmF0YXIuY29tL2F2YXRhci8wZDIxYTEyYmYzZWM1MmY2NzJjYzFlMGQ1ZGJmOGI2MD9zPTQ4MCZyPXBnJmQ9aHR0cHMlM0ElMkYlMkZjZG4uYXV0aDAuY29tJTJGYXZhdGFycyUyRmpzLnBuZyIsInVwZGF0ZWRfYXQiOiIyMDI1LTEwLTIzVDE4OjI4OjM2LjEzN1oiLCJlbWFpbCI6ImpvaGFuQHB1dHNib3guY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImlzcyI6Imh0dHBzOi8vZW5lcmd5ZnJhbWV3b3Jrcy5hdXRoMC5jb20vIiwiYXVkIjoiUFJhT2xIRlVSbXNac081U2lWQllnZnoxbWpZMDVjVGEiLCJzdWIiOiJhdXRoMHw2NzMyNDM1NDg1NjQ5MmRhMTU3MTZjOTgiLCJpYXQiOjE3NjEyNDQxMTYsImV4cCI6MTc2MTI4MDExNn0.b0tuvmiBP4NbHdWJGG78SKCyF8I7ynWi9-1cczM1qNI0MgkdZLVCYi8Jm0kcv41o6MCIzJfYpgwXXAHA6lebXu_rBJE8XBjv4nfZBIt1rkrSdDhtPO8LyVFZZ6Uxizi3kXpdZZVihsoyA4QvOxY3xUVyLceoF18u0brYR_p5YeBrt9O1kpWkzUTLA46op9hHCUptt5x2AitNU-6tDuQxFgemvxqzSSFtaRbQ9l8WjV1L5toJrkOFs0_BzfzAMlk4vYveWWXWvoHkguyzs2eRgyIa5r8DU72FFRGcDX8kJWAdLL127RKy0qkQDRGEL34WVHStFy_EyXR7AZhwiCMbKQ",
+          appName: "ExchangeLive",
+          currentDate: new Date().toISOString()
+        };
       }
-
       return { success: false };
+
     },
     onResponseEnd: () => {
       onResponseEnd();
